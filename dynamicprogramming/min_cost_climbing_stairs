@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int minCostClimbingStairs(vector<int>& cost) {
+        int num_stairs = cost.size();
+        if (num_stairs == 1) {
+            return cost[0];
+        }
+        int dp[num_stairs + 1]; // extra space for indexing purposes
+
+        dp[num_stairs]  = 0; // cost to reach top from the top
+        dp[num_stairs - 1] = cost[num_stairs - 1]; // cost to reach top from the previous step
+
+        // loop from the top of the staircase down to the bottom
+        for (int i = num_stairs - 2; i >= 0; i--) {
+            dp[i] = cost[i] + min(dp[i+1], dp[i+2]); // cost to move added with the min cost to reach the top
+            // note how, one calculated, it is stored in the array and used for future iterations
+        }
+        return min(dp[0], dp[1]); // return return whatever cost is cheaper(where to start from)
+        
+    }
+};
