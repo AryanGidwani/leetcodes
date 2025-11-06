@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        if (nums.size() == 0) {
+            return 0;
+        }
+        if (nums.size() == 1) {
+            return nums[0];
+        }
+        // other than the base cases, loop through vector
+        int size = nums.size();
+        vector<int> dp(size); // pre determined size of vector 
+        dp[0] = nums[0];
+        dp[1] = max(nums[0], nums[1]);
+        for (int i = 2; i < nums.size(); i++) {
+            dp[i] = max(dp[i-1], dp[i-2] + nums[i]);
+        }
+        return dp[nums.size() - 1]; // return last element
+        // bottom up dynamic programming
+        // dp array that is being created, at each index,
+        // calculates the maximum amount of money that can be robbed
+        // at each index
+        
+    }
+};
