@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        int size = nums.size();
+        if (size == 0)    return 0;
+        if (size == 1)    return nums[0];
+        return max(rob_helper(nums, 0, size-2), rob_helper(nums, 1, size-1));
+    }
+
+    // since its circular, we have two options
+    // implementation is very similar to House Robber I
+    int rob_helper(vector<int>& nums, int start, int end) {
+        int size = end - start + 1; // only alloc required space
+        if (size == 1)      return nums[start];
+
+        // fill up dp array depending on starting index
+        vector<int> dp(size);
+        dp[0] = nums[start];
+        dp[1] = max(nums[start], nums[start+1]);
+
+        for (int i = 2; i < size; i++) {
+            dp[i] = max(dp[i-1], nums[start+i] + dp[i-2]);
+        }
+        return dp[size - 1];
+    }
+    // only difference is we use start and end indices as it could either
+    // be the 0th index or the 1st index due to circular definition
+};
