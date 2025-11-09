@@ -1,0 +1,17 @@
+class Solution {
+public:
+    int hammingWeight(int n) {
+        // perform AND operations and shift operation
+        int set_bits = 0;
+        int result = 0;
+        while (n > 0) {
+            result = n & 1;
+            if (result) {
+                set_bits++;
+            }
+            n = n >> 1; // don't forget to assign to n, not just n >> 1
+        }
+        return set_bits;
+        
+    }
+};
