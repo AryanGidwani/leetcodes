@@ -1,0 +1,18 @@
+class Solution {
+public:
+    int reverseBits(int n) {
+        // guaranteed to be 32 bit integer, so starting exponent for binary number would be 31, since for a 32 bit 
+        // integer, to convert from binary to base 10, we multiply by 2^0 to 2^31 and etc
+        int result = 0;
+        int sum = 0;
+        int exponent = 31;
+        while (n > 0) {
+            result = n & 1;
+            sum = sum + (pow(2, exponent) * result);
+            exponent--;
+            n = n >> 1;
+        }
+        return sum;
+        // start from last bit, use 31, and then shift and then repeat, decrementing the starting vaue of 31 down to 0
+    }
+};
