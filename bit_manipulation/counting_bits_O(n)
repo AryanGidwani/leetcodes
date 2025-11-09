@@ -1,0 +1,22 @@
+class Solution {
+public:
+    vector<int> countBits(int n) {
+        vector<int> bits(n + 1); // size n + 1 vector
+        int set_bits = 0;
+        bits[0] = 0;
+
+        // for an O(n) solution, we can use a DP solution!!!!
+        // since we have the base case for n = 0, we can use that value to do a bottom up DP solution
+        // if we take the current number, and it with 1(considering the least significant bit), and then
+        // shift the number 1 position to the right, basically getting rid of the least significant bit, in totality
+        // we consider all possible bits and will be able to count the number of 1's
+
+        for (int i = 1; i <= n; ++i) {
+            bits[i] = bits[i >> 1] + (i & 1);
+        }
+        return bits;
+        // shifting by 1 get rids of 1 digit, so we count the number of 1's in the number except for the last bit
+        // the and operation at the end then reconsiders the last bit and adds it if the last bit is 1
+        // using previous values (precomputed values) for our new, current value
+    }
+};
