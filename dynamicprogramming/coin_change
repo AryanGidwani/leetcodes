@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int coinChange(vector<int>& coins, int amount) {
+        vector<int> dp(amount + 1, amount + 1);
+        // each index will correspond to how many coins at minimum you need: worst case will be amount + 1 for each
+
+        dp[0] = 0; // base case
+        for (int i = 1; i < amount + 1; i++) {
+            for (int j = 0; j < coins.size(); j++) {
+                if (i < coins[j]) {
+                    continue;
+                } else {
+                    dp[i] = min(dp[i], 1 + dp[i - coins[j]]);
+                }
+            }
+        }
+        if (dp[amount] == amount + 1) {
+            return -1;
+        } else {
+            return dp[amount];
+        }
+        
+    }
+};
