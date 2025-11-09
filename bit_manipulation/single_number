@@ -1,0 +1,13 @@
+class Solution {
+public:
+    int singleNumber(vector<int>& nums) {
+        int result = nums[0]; // XOR property is commutative: so we can chain together the operations
+        for (int i = 1; i < nums.size(); ++i) {
+            result = result ^ nums[i];
+        }
+        return result; // since all the XOR's cancel out returning 0, and since there is guaranteed to be one number
+        // that only appears once, the end result will be the number that appeared once since it couldn't be 
+        // cancelled out
+        
+    }
+};
