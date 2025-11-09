@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int getSum(int a, int b) {
+        int ans = 0;
+        int carry = 0; // initial carry value should be 0
+
+        for (int i = 0; i < 32; i++) { // 32 bits because there are integers, integers take up 4 bytes in memory
+            int bit_a = (a >> i) & 1;  // extract i-th bit of a
+            int bit_b = (b >> i) & 1;  // extract i-th bit of b
+
+            // sum the bits with current carry
+            int sum_bit = bit_a ^ bit_b ^ carry; // RECALL: XOR operation needs to be doen with all bits, including
+            // carry over value
+
+            // calculate next carry using: if both bits are 1 OR if there is an existing carry (thats why
+            // its ANDED with the XOR between the bits)
+            carry = (bit_a & bit_b) | (carry & (bit_a ^ bit_b));
+
+            // set the i-th bit in the answer; OR'ing with the shift operation places the bit in the correct position
+            ans = ans | (sum_bit << i);
+        }
+
+        return ans;
+    }
+};
