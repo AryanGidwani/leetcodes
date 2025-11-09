@@ -1,0 +1,36 @@
+class Solution {
+public:
+    int maxProduct(vector<int>& nums) {
+        int size = nums.size();
+        if (size == 1) {
+            return nums[0]; // base case
+        }
+        // create vectors
+        vector<int> max_dp(size);
+        vector<int> min_dp(size);
+        // dynamic arrays and result that tracks max value
+        max_dp[0] = nums[0];
+        min_dp[0] = nums[0];
+        int result = nums[0];
+        // since neg_dp represents the smallest minimum value, whenever the number we come across is negative
+        // we would naturally want to store it in max_dp: clearly, the max between the negative number we see
+        // and the product of the 
+
+        for (int i = 1; i < size; i++) {
+            if (nums[i] >= 0) {
+                max_dp[i] = max(nums[i], nums[i] * max_dp[i - 1]); // largest product ending at i
+                min_dp[i] = min(nums[i], nums[i] * min_dp[i - 1]); // smallest product ending at i
+            } else {
+                max_dp[i] = max(nums[i], nums[i] * min_dp[i - 1]); // multiplying by a previous min turns into a max
+                min_dp[i] = min(nums[i], nums[i] * max_dp[i - 1]); // multiplying by a previous max turns into min
+            }
+            result = max(result, max_dp[i]);
+        }
+
+        return result;
+        // you had at first only done stuff for positive numbers
+        // when there are negative numbers, you consider stuff, hence why we NEED another array to compute the min
+        // whwnever you come across a negative, multiplying by the max inverts it so that its a min, and the
+        // inverse is true
+    }
+};
