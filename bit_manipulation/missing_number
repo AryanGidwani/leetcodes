@@ -1,0 +1,22 @@
+class Solution {
+public:
+    int missingNumber(vector<int>& nums) {
+        int n = nums.size();  
+        int result = 0;
+        // first for loop will calculate the XOR's of what the answer
+        // should be if all the numbers are there
+        for (int i = 0; i <= n; ++i) {
+            result = result ^ i; // XOR is commutative
+        }
+
+        // next for loop will calculate the XOR's of what the answer
+        // is based on the elements in the array
+        for (int i = 0; i < n; ++i) {
+            result = result ^ nums[i];
+        }
+        return result; // the final answer will be the misisng number
+        // because all the other XOR's will naturally cancel out
+
+        // this is done in O(1) space and O(n) time complexity
+    }
+};
