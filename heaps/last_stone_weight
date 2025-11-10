@@ -1,0 +1,48 @@
+class Solution {
+public:
+    int lastStoneWeight(vector<int>& stones) {
+        // form max heap, pop two largest elements; convert vec to heap
+        int size = stones.size();
+        int max_one = 0;
+        int max_two = 0;
+        if (size == 1) {
+            // base case
+            return stones[0];
+        }
+        while (size > 1) {
+            // using make_heap will convert your vector a max heap by default
+            make_heap(stones.begin(), stones.end()); 
+            
+            // get the largest element in the heap twice using .front()
+            max_one = stones.front();
+            pop_heap(stones.begin(), stones.end()); 
+            stones.pop_back();
+            max_two = stones.front();
+            pop_heap(stones.begin(), stones.end());
+            stones.pop_back();
+            if (max_one > max_two) {
+                stones.push_back(max_one - max_two);
+                push_heap(stones.begin(), stones.end());
+                size--;
+            } else if (max_two > max_one) {
+                stones.push_back(max_two - max_one);
+                push_heap(stones.begin(), stones.end());
+                size--;
+            } else {
+                size = size - 2; // decrease by 2 since both are removed
+            }
+
+        }
+        if (!size) {
+            return 0;
+        } 
+        return stones.front();
+    }
+};
+
+// C++ heap notes
+// pop_heap() takes the largest element in the heap, pushes it to the back
+// pop_back() actually pops the largest element
+
+// similarly, push_back() will push to the back, and push_heap() will place
+// the element accordingly in the max heap in the correct position
