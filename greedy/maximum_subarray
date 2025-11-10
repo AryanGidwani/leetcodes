@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        int result = nums[0]; // keep track of largest sum
+        int max_ending = nums[0]; // max sum of subarray ending at index i
+    
+        for (int i = 1; i < nums.size(); ++i) {
+            // recompute max sum of subarray ending at some index i
+            max_ending = max(nums[i], max_ending + nums[i]); 
+            // recompute the maximum of the largest sum we've seen so far
+            result = max(result, max_ending);
+        }
+        return result;
+    }
+};
