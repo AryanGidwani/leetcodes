@@ -1,0 +1,68 @@
+// struct to keep track of time and tweet id; structs are a great way
+// of keeping track of tweet information
+struct Tweet{
+    int time; // note how when these are mentioned, you should immediately think of structs
+    int tweetId;
+    Tweet(int t, int id): time(t), tweetId(id) {}
+};
+
+class Twitter {
+
+private:
+     int timestamp;
+     unordered_map<int, vector<Tweet>> userTweets;
+     unordered_map<int, unordered_set<int>> following;
+
+public:
+    Twitter() {
+        // initialize
+        timestamp = 0;
+    }
+    // store tweet in hashmap
+    void postTweet(int userId, int tweetId) {
+        userTweets[userId].emplace_back(timestamp++, tweetId);
+    }
+    // use a priority queue/max heap for tweet times
+    vector<int> getNewsFeed(int userId) {
+        priority_queue<pair<int, int>> maxHeap;
+
+        for(const Tweet& tweet : userTweets[userId]){
+            maxHeap.emplace(tweet.time, tweet.tweetId);
+        }
+
+        for(int followeeId : following[userId]){
+            for(const Tweet& tweet : userTweets[followeeId]){
+                maxHeap.emplace(tweet.time, tweet.tweetId);
+            }
+        }
+        
+        vector<int> feed;
+        int count = 0;
+        while(!maxHeap.empty() && count < 10){
+            feed.push_back(maxHeap.top().second);
+            maxHeap.pop();
+            count++;
+        }
+
+        return feed;
+    }
+    
+    void follow(int followerId, int followeeId) {
+        following[followerId].insert(followeeId); // follower ID follows
+        // followee now
+    }
+    
+    void unfollow(int followerId, int followeeId) {
+        following[followerId].erase(followeeId);
+        // followerID now doesn't follow followeeID
+    }
+};
+
+/**
+ * Your Twitter object will be instantiated and called as such:
+ * Twitter* obj = new Twitter();
+ * obj->postTweet(userId,tweetId);
+ * vector<int> param_2 = obj->getNewsFeed(userId);
+ * obj->follow(followerId,followeeId);
+ * obj->unfollow(followerId,followeeId);
+ */
