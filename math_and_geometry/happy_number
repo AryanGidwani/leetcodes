@@ -1,0 +1,23 @@
+class Solution {
+public:
+    unordered_set<int> seen;
+    bool isHappy(int n) {
+        int sum = 0;
+        if (n == 1) {
+            return true; // base case
+        }
+        while (n > 0) {
+            sum = sum + pow((n % 10), 2);
+            n = n / 10;
+        }
+        if (seen.find(sum) == seen.end()) {
+            seen.insert(sum);
+            return isHappy(sum);
+        } else {
+            return false;
+        }   
+    }
+};
+// unordered_set is an implementation of a hashtable, so lookup is done
+// in O(1) time
+// perfect for "have i seen thsi number before" style questions
