@@ -1,0 +1,20 @@
+class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        res = []
+
+        subset = []
+        def dfs(i): # backtracking implementation with a DFS search
+            if i >= len(nums):
+                res.append(subset.copy())
+                return
+
+            subset.append(nums[i])
+            dfs(i + 1) # when the first time the base case is reached, res would have been appended
+            # all the elements found in the array from .copy()
+
+            subset.pop() # remove the last element
+            dfs(i + 1) # recall recursively with this new subset
+        
+        dfs(0) # call with starting index
+        return res
+        
