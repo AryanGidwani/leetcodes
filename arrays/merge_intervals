@@ -1,0 +1,30 @@
+class Solution {
+public:
+    vector<vector<int>> merge(vector<vector<int>>& intervals) {
+        vector<vector<int>> result;
+        if (intervals.size() == 0) {
+            return result;
+        }
+        // sort works by first sorting the first number in the 2 sized vec
+        // and then doing the next one; this means that curr[0] will always
+        // be less than curr[i], where i > 0, and so on
+        sort(intervals.begin(), intervals.end()); // how isit sorting
+        result.push_back(intervals[0]);
+        for (int i = 1; i < intervals.size(); i++) {
+            auto& last = result.back(); // needs to be a reference
+            auto& curr = intervals[i];
+            // since its sorted, the smallest number is guaranteed to be
+            // at curr[0]
+            if (curr[0] <= last[1]) { 
+                last[1] = max(last[1], curr[1]); // remember max function
+            } else {
+                result.push_back(curr); // otherwise, still need to push it
+            }
+        }
+        return result;
+    }
+};
+// rule of thumb: when modifying something in a container, use a refernece
+// using just auto creates a copy, and changes do not affect original
+// using just 'auto' is fine if you want a value, but if you want to modify
+// , USE A REFERENCE instead!
