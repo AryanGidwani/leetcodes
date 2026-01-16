@@ -1,0 +1,28 @@
+class Solution:
+    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
+        # should be similar to subsets, implement and use a DFS
+        result = []
+        def dfs(i, current, total):
+            if total == target:
+                result.append(current.copy()) # want to append a copy, we still want to modify the same subset list
+                return
+
+            if i >= len(candidates) or total > target:
+                 # do something, and then return
+                return
+
+            current.append(candidates[i])
+            dfs(i, current, total + candidates[i]) # i stays the same because problem allows reusing same num
+
+            #next decision: when we can't include it anymore
+            current.pop()
+            dfs(i + 1, current, total) #now explores combinations without repeating the previous number again
+
+        
+        dfs(0, [], 0) # call with starting index
+        return result
+
+        # left branch allows for repetitions, right branch means you are moving on to the next number by incrementing
+        # index pointer
+            
+        
