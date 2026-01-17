@@ -1,0 +1,27 @@
+class Solution:
+    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
+        candidates.sort() # important thing to not forget
+        res = []
+        subset = []
+
+        def dfs(i, current): #backtracking is heavily related to trees
+            # handle base cases
+            if current == target:
+                res.append(subset.copy()) # want to use and maintan same subset array with numbers already in
+                return
+
+            if i >= len(candidates) or current > target:
+                return # don't append
+            # always increment i to ensure no duplicates
+            subset.append(candidates[i])
+            dfs(i + 1, current + candidates[i])
+
+            subset.pop()
+            while i + 1 < len(candidates) and candidates[i] == candidates[i + 1]:
+                i += 1 # example: for [1 1 2], either you take the 1, OR skip all 1s(since you have alr considered a 1)
+            dfs(i + 1, current)
+        
+        dfs(0, 0)
+        return res
+            
+        
