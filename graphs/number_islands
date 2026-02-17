@@ -1,0 +1,37 @@
+class Solution {
+public:
+    void DFS(vector<vector<char>>& grid, int i, int j) {
+        // handle base cases
+        if(i < 0 || i >= grid.size() || j < 0 || j >= grid[0].size())
+            return;
+        if(grid[i][j] == '2' || grid[i][j] == '0')
+            return;
+        
+        grid[i][j] = '2'; // use 2 to mark that square as visited
+        
+        // complete depth first search in all four directions
+        // until we have explored all the 1s that form the piece of land
+        DFS(grid, i+1, j);
+        DFS(grid, i, j-1);
+        DFS(grid, i-1, j);
+        DFS(grid, i, j+1);
+    }
+    
+    int numIslands(vector<vector<char>>& grid) {        
+        int islands = 0;
+        // We make each 1 as 2 in when it is visited
+        for(int i = 0; i < grid.size(); i++) {
+            for(int j = 0; j < grid[0].size(); j++) {
+                // do DFS in case has not been visited and there is land
+                if(grid[i][j] == '1') {
+                    DFS(grid, i, j);
+                    islands++;
+                } 
+            }
+        }
+        return islands;
+    }
+};
+
+// note: time complexity is O(m * n)
+// we only visit cells that have not been visited before; if its 2 or 0, we return immediately and don't process any of it; because of this, it doesn't contribute to the time complexity, thus just making it O(m * n)
