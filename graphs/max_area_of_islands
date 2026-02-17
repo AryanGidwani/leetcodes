@@ -1,0 +1,43 @@
+class Solution {
+public:
+
+    int DFS(vector<vector<int>>& grid, int i, int j){
+        // perform DFS, compute area, only store largest one so compare
+        // to previous value
+        if (i < 0 || i >= grid.size() || j < 0 || j >= grid[0].size())
+            return 0;
+        if (grid[i][j] == 2 || grid[i][j] == 0)
+            return 0;
+        // set to 2 to show that its been visited, and set area to 1
+        grid[i][j] = 2;
+        int area = 1; // counting current tile
+    
+        // explore in all four directions, adding to area as you go
+        area += DFS(grid, i+1, j);
+        area += DFS(grid, i, j-1);
+        area += DFS(grid, i-1, j);
+        area += DFS(grid, i, j+1);
+        return area;
+    }
+
+    int maxAreaOfIsland(vector<vector<int>>& grid) {
+        int largest_area = 0;
+        int area = 0;
+        // loop through grid
+        for (int i = 0; i < grid.size(); i++) {
+            for (int j = 0; j < grid[0].size(); j++) {
+                if (grid[i][j] == 1) {
+                    // if it is a piece of land
+                    int area = DFS(grid, i, j);
+                    // get area, check if its the largest so far
+                    if (area > largest_area) {
+                        largest_area = area;
+                    }
+                }
+            }
+        }
+        return largest_area;
+    }
+};
+// almost identical solution to number of islands, just have DFS func
+// return integer value representing area, and then store in main function
