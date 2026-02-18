@@ -1,0 +1,22 @@
+class Solution {
+public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        vector<vector<string>> final_ans;
+        unordered_map<string, vector<string>> mapping;
+        // loop to strs and gather all strs
+        for (const auto& letters : strs) {
+            string word = letters;
+            sort(word.begin(), word.end());
+            // have the sorted version be the key
+            mapping[word].push_back(letters);
+        }
+        vector<vector<string>> ans;
+        for (const auto& pair : mapping) {
+            ans.push_back(pair.second);
+        }
+        return ans;
+        
+    }
+};
+// just need to recognize that all of these strs when sorted; if they
+// match, equate to the same exact thing
