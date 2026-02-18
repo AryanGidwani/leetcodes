@@ -1,0 +1,29 @@
+class Solution {
+public:
+    bool isAnagram(string s, string t) {
+        std::unordered_map<char, int> occurrences;
+        for (char letter : s) {
+            if (occurrences.find(letter) != occurrences.end()) {
+                occurrences[letter] += 1;
+            } else {
+                occurrences[letter] = 1;
+            }
+        }
+        for (const auto& letter : t) {
+            if (occurrences.find(letter) != occurrences.end()) {
+                occurrences[letter] -= 1;
+            } else {
+                return false;
+            }
+        }
+        for (const auto& pair : occurrences) {
+            if (pair.second != 0) {
+                return false;
+            }
+        }
+        return true;
+        
+    }
+};
+
+// dont need to create two hashmaps; create one for s, and then subtract each occurrence in t; if each value in the remaining hashmap is 0, then its good; false otherwise
