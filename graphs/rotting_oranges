@@ -1,0 +1,57 @@
+class Solution {
+public:
+    int orangesRotting(vector<vector<int>>& grid) {
+        int rows = grid.size();
+        int cols = grid[0].size();
+
+        queue<pair<int,int>> q;
+        int fresh = 0;
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (grid[i][j] == 2)
+                    q.push({i, j});
+                else if (grid[i][j] == 1)
+                    fresh++;
+            }
+        }
+
+        if (fresh == 0) {
+            return 0;
+        }
+        // keep track of minutes and use arrays for directions
+        int minutes = 0;
+        int dirs[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};
+        while (!q.empty() && fresh > 0) {
+            int size = q.size();
+
+            for (int s = 0; s < size; s++) {
+                auto x = q.front().first;
+                auto y = q.front().second;
+                q.pop();
+
+                for (auto &d : dirs) {
+                    int nx = x + d[0];
+                    int ny = y + d[1];
+
+                    if (nx >= 0 && nx < rows && ny >= 0 && ny < cols && grid[nx][ny] == 1) {
+                        grid[nx][ny] = 2;   // rot it
+                        fresh--;
+                        q.push({nx, ny});
+                    }
+                }
+            }
+            minutes++;
+        }
+
+        if (fresh > 0) {
+            // if it is impossible to have NO fresh oranges, return -1
+            return -1;
+        }
+        return minutes;
+    }
+};
+// the queue is there just to keep track of all rotten oranges throughout
+// iterations
+// through the while loop iteration, we pop previous ones, and continuously
+// push other rotten oranges onto the queue
+// the queue needs to be empty at the end after processing everything
