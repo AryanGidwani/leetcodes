@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        // use a hashmap to keep track of the occurrences, while using a sliding window(original idea)
+        int maxLength = 0;
+        int left = 0; // pointer to first letter
+        unordered_map<char, int> occurrences; // letter occurrences
+
+        for (int right = 0; right < s.length(); right++) {
+            char letter = s[right];
+            occurrences[letter]++; // increment value in hash map
+
+            while (occurrences[letter] > 1) {
+                char leftCharacter = s[left]; // decrement any prior letters before duplicate anyways since it needs
+                // to be a consecutive sequence
+                occurrences[leftCharacter] = occurrences[leftCharacter] - 1; 
+                left++;
+            }
+
+            maxLength = max(maxLength, right - left + 1);
+        }
+        return maxLength;
+        
+    }
+};
