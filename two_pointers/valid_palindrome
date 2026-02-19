@@ -1,0 +1,28 @@
+class Solution {
+public:
+    bool isPalindrome(string s) {
+        int left = 0;
+        int right = s.size() - 1;
+
+        while (left <= right) {
+            if (!isalnum(s[left])) {
+                left++;
+                continue;
+            }
+            if (!isalnum(s[right])) {
+                right--;
+                continue;
+            }
+            char left_char = (char) tolower(s[left]);
+            char right_char = (char) tolower(s[right]);
+            if (left_char != right_char) {
+                return false;
+            } else {
+                left++;
+                right--;
+            }
+        }
+        return true;
+        
+    }
+};
