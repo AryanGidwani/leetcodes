@@ -1,0 +1,28 @@
+class Solution {
+public:
+    bool isValidSudoku(vector<vector<char>>& board) {
+        vector<unordered_set<char>> rows(9), cols(9), boxes(9); // vectors of size 9 since its a 9 by 9, and 9 boxes
+        // vector of unordered_sets: this keeps track of what it sees in each thing, and handles duplicates
+        // loop through all characters
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                char c = board[i][j];
+                if (c == '.') continue; // if empty, doesn't matter
+
+                int boxIndex = (i / 3) * 3 + (j / 3); // box = (3 * row) + col
+                // row is i / 3, and col is j / 3
+                
+                if (rows[i].count(c) || cols[j].count(c) || boxes[boxIndex].count(c)) {
+                    // if duplicate exists, return false immediately, no more checking required
+                    return false;
+                }
+
+                // Insert into sets
+                rows[i].insert(c);
+                cols[j].insert(c);
+                boxes[boxIndex].insert(c);
+            }
+        }
+        return true;
+    }
+};
