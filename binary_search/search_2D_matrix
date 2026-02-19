@@ -1,0 +1,29 @@
+class Solution {
+public:
+    bool searchMatrix(vector<vector<int>>& matrix, int target) {
+        // treat as massive 1D array, since thef irst integeger of each row is greater than the last integer
+        // of the previous row
+
+        int numRows = matrix.size();
+        int numCols = matrix[0].size();
+
+        int left = 0;
+        int right = (numRows * numCols) - 1;
+
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            int rowIndex = mid / numCols; // dividing by row size
+            int colIndex = mid % numCols; // dividing by col size
+            if (matrix[rowIndex][colIndex] == target) {
+                return true;
+            } else if (matrix[rowIndex][colIndex] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return false;
+
+    }
+};
+// just note to treat it as a 1D array, and remmeber that row = mid / numCols and col = mid % numCols -> just remember that distinction
