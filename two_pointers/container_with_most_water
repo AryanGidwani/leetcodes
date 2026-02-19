@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+        // have two pointers start from the far left side and far right side, continuously checking for a max area as we iterate: note that we are maximizing the horizontal distance to begin with; then, we mvoe the shorter height to try and maximize the other height while maximizing the horizontal distance simultaneously
+        int left = 0;
+        int right = height.size() - 1;
+        int x_dist = 0;
+        int line_height = 0;
+        int largest_area = 0;
+        int area = 0;
+
+        // two pointer while loop; check if right pointer goes out of bounds
+        while (left <= right && right < height.size()) {
+            x_dist = right - left; // horizontal distance
+            line_height = min(height[left], height[right]);
+            area = x_dist * line_height; // compute area
+            largest_area = max(largest_area, area); // compute largest area
+            // move pointers accordingly
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+
+        }
+        return largest_area;
+        
+    }
+};
