@@ -1,0 +1,22 @@
+class Solution {
+public:
+    int longestConsecutive(vector<int>& nums) {
+        unordered_set<int> numSet(nums.begin(), nums.end()); // create hashset using numbers in nums
+        int longestSeq = 0;
+
+        for (const auto& num : numSet) {
+            if (numSet.find(num-1) == numSet.end()) { // NOT found
+                int length = 1; // number is the starting number in the sequence
+                while (numSet.find(num + length) != numSet.end()) {
+                    length++;
+                }
+                if (length > longestSeq) {
+                    longestSeq = length;
+                }
+            }
+            
+        }
+        return longestSeq;
+    }
+};
+// goal: we want to start from the smallest possible number in a possible sequence, and then increment length as you go and then count and tally up the numbers
