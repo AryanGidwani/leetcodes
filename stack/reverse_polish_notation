@@ -1,0 +1,50 @@
+class Solution {
+public:
+    int evalRPN(vector<string>& tokens) {
+        stack<int> numStack;
+        for (int i = 0; i < tokens.size(); i++) {
+            if (tokens[i] == "+") {
+                int numOne = numStack.top();
+                numStack.pop();
+                int numTwo = numStack.top();
+                numStack.pop();
+                int result = numTwo + numOne;
+                numStack.push(result);
+
+            } else if (tokens[i] == "-") {
+                int numOne = numStack.top();
+                numStack.pop();
+                int numTwo = numStack.top();
+                numStack.pop();
+                int result = numTwo - numOne;
+                numStack.push(result);
+
+            } else if (tokens[i] == "*") {
+                int numOne = numStack.top();
+                numStack.pop();
+                int numTwo = numStack.top();
+                numStack.pop();
+                int result = numTwo * numOne;
+                numStack.push(result);
+
+            } else if (tokens[i] == "/") {
+                int numOne = numStack.top();
+                numStack.pop();
+                int numTwo = numStack.top();
+                numStack.pop();
+                int result = numTwo / numOne; // truncated
+                numStack.push(result);
+
+            } else {
+                std::string str = tokens[i];
+                int num;
+                std::stringstream ss(str);
+                ss >> num; // putting in num
+                numStack.push(num); // push number onto the stack
+            }
+        }
+        int final = numStack.top();
+        return final;
+
+    }
+};
