@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int characterReplacement(string s, int k) {
+        int left = 0;
+        vector<int> frequencies(26, 0); // vector contianing occurrences for each letter
+
+        int max_length = 0;
+        int max_freq = 0;  
+
+        for (int right = 0; right < s.size(); right++) {
+            frequencies[s[right] - 'A']++;
+            max_freq = max(max_freq, frequencies[s[right] - 'A']); // max frequency of a specific letter;
+            // we dont care about the specific letter
+
+            int window_size = right - left + 1;
+            if (window_size - max_freq > k) {
+                // when incrementing pointer, we want to get rid of the occurrences our vector tracks
+                frequencies[s[left] - 'A']--;
+                left++;
+            }
+
+            max_length = max(max_length, right - left + 1); // don't actually have to change the letters
+            // we just need to record the length where it is possible
+        }
+
+        return max_length;
+    }
+};
+// sliding window approach!
