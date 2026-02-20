@@ -1,0 +1,48 @@
+class Solution {
+public:
+    string longestPalindrome(string s) {
+        int n = s.size();
+        if (n <= 1) return s; // return base case
+
+        vector<vector<bool>> dp(n, vector<bool>(n, false)); // 2d array effectively where 
+        // since its a string we're checking, might make more sense to use true/false
+        int start = 0;
+        int maxLen = 1; // tracker to track maximum length of a palindromic substring
+
+        // for substrings of length 1, will always be true; so from index i to index i, it will be true
+        for (int i = 0; i < n; i++) {
+            dp[i][i] = true;
+        }
+
+        // for substrings of length 2, base case where both letters are same need to be considered
+        for (int i = 0; i < n - 1; i++) {
+            if (s[i] == s[i + 1]) {
+                dp[i][i + 1] = true; // range from index i to i + 1 is a palindrome, so set to true
+                start = i;
+                maxLen = 2;
+            }
+        }
+
+        // for substrings of length greater than or equal to 3
+        for (int len = 3; len <= n; len++) {
+            for (int i = 0; i <= n - len; i++) {
+                int j = i + len - 1; // starts from index 2 and goes to the end
+
+                if (s[i] == s[j] && dp[i + 1][j - 1]) { // range from i + 1 to j -1 if true, then only outside letters
+                // have to match
+                    dp[i][j] = true; // set accordingly to true
+
+                    if (len > maxLen) {
+                        start = i;
+                        maxLen = len; // set length
+                    }
+                }
+            }
+        }
+
+        return s.substr(start, maxLen); // return the substring
+    }
+};
+
+// if you can say a string is a palindrome, the way to use DP is to rely on this; if this is the case, then if the letters just outside of the palindrome are the same, then thats a palindrome
+// we rely on the inner substrings as a way to use DP - O(n^2) instead of O(n^3) which is from the brute force sol
