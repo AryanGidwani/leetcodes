@@ -1,0 +1,11 @@
+class Solution {
+public:
+    int maxDepth(TreeNode* root) {
+        if (root == NULL) {
+            return 0;
+        }
+        return max(1 + maxDepth(root->left), 1 + maxDepth(root->right)); // simple one liner, don't overcomplicate
+        // this works because the base case will return 0 if it comes across a NULL node
+        
+    }
+};
