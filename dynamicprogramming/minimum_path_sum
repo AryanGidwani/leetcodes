@@ -1,0 +1,32 @@
+class Solution {
+public:
+    int minPathSum(vector<vector<int>>& grid) {
+        // let dp[i][j] represent the minimum cost of reaching that location (i, j) in grid
+        // since each problem relies on a smaller subproblem
+        // seems daunting, but each problem relies on a smaller subproblem is a great sign of using
+        // dynamic programming
+        int rows = grid.size();
+        int cols = grid[0].size();
+        
+        vector<vector<int>> dp(rows, vector<int>(cols, INT_MAX));
+        dp[0][0] = grid[0][0]; // costs is already stored in the grid
+
+        // first row
+        for (int i = 1; i < cols; i++) {
+            dp[0][i] = grid[0][i] + dp[0][i-1]; // from the left
+        }
+
+        // first col
+        for (int i = 1; i < rows; i++) {
+            dp[i][0] = grid[i][0] + dp[i-1][0]; // from above
+        }
+
+
+        for (int i = 1; i < rows; i++) {
+            for (int j = 1; j < cols ; j++) {
+                dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1]);
+            }
+        }
+        return dp[rows-1][cols-1];
+    }
+};
