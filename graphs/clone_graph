@@ -1,0 +1,59 @@
+/*
+// Definition for a Node.
+class Node {
+public:
+    int val;
+    vector<Node*> neighbors;
+    Node() {
+        val = 0;
+        neighbors = vector<Node*>();
+    }
+    Node(int _val) {
+        val = _val;
+        neighbors = vector<Node*>();
+    }
+    Node(int _val, vector<Node*> _neighbors) {
+        val = _val;
+        neighbors = _neighbors;
+    }
+};
+*/
+
+class Solution {
+public:
+    Node* cloneGraph(Node* node) {
+        unordered_map<Node*, Node*> cloned;
+        if (node == nullptr) {
+            return nullptr;
+        }
+        if (node->neighbors.size() == 0) {
+            // 0 neighbors, so the only thing we need to create is the one node itself
+            Node* newNode = new Node(node->val);
+            return newNode;
+        }
+        Node* returnedNode = dfs(node, cloned);
+        return returnedNode;
+        
+    }
+
+    Node* dfs(Node* node, unordered_map<Node*, Node*>& cloned) {
+        // do DFS
+        // there are now multiple neighbors that need to be considered and deep copied, including the node itself
+        // map maps the original to the cloned node version
+        vector<Node*> neighbor;
+        Node* clone = new Node(node->val);
+        cloned[node] = clone;
+
+        for (auto select : node->neighbors) {
+            if (cloned.find(select) != cloned.end()) {
+                neighbor.push_back(cloned[select]);
+            } else {
+                neighbor.push_back(dfs(select, cloned));
+
+            }
+        }
+        clone->neighbors = neighbor;
+        return clone;
+    }
+
+};
