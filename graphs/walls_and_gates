@@ -1,0 +1,50 @@
+class Solution {
+public:
+    void wallsAndGates(vector<vector<int>>& rooms) {
+        // multi source bfs, use a queue
+        set<pair<int, int>> seen;
+        queue<pair<int, int>> q;
+        int rows = rooms.size();
+        int cols = rooms[0].size();
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (rooms[i][j] == 0) {
+                    // we want to start from all 0's
+                    q.push({i, j});
+                    seen.insert({i, j});
+                }
+            }
+        }
+        int dist = 0;
+        while (!q.empty()) {
+            int size = q.size();
+            for (int i = 0; i < size; i++) {
+                int row_index = q.front().first;
+                int col_index = q.front().second;
+                q.pop();
+
+                rooms[row_index][col_index] = dist;
+
+                // go in all 4 directions
+                addRoom(row_index + 1, col_index, rows, cols, rooms, seen, q);
+                addRoom(row_index, col_index + 1, rows, cols, rooms, seen, q);
+                addRoom(row_index - 1, col_index, rows, cols, rooms, seen, q);
+                addRoom(row_index, col_index - 1, rows, cols, rooms, seen, q);
+
+            }
+            dist++;
+        }
+        
+    }
+
+
+    void addRoom(int row_index, int col_index, int rows, int cols, vector<vector<int>>& rooms, set<pair<int, int>>& seen, queue<pair<int, int>>& q) {
+        if (row_index < 0 || row_index >= rows || col_index < 0 || col_index >= cols || rooms[row_index][col_index] == -1 || seen.find({row_index, col_index}) != seen.end()) {
+            return;
+        }
+        q.push({row_index, col_index});
+        seen.insert({row_index, col_index});
+
+    }
+};
