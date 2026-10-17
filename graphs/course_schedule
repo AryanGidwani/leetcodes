@@ -1,0 +1,49 @@
+class Solution {
+public:
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+        unordered_map<int, vector<int>> adjacencyList;
+        for (int i = 0; i < prerequisites.size(); i++) {
+            adjacencyList[prerequisites[i][0]].push_back(prerequisites[i][1]);
+        }
+
+        unordered_set<int> seen; // keep track of seen courses
+        for (int i = 0; i < numCourses; i++) {
+            bool flag = dfs(i, seen, adjacencyList);
+            if (!flag) {
+                return false;
+            }
+        }
+        return true;
+        
+    }
+
+    bool dfs(int current_course,unordered_set<int>& seen,
+            unordered_map<int, vector<int>>& adjacencyList) {
+
+        if (seen.find(current_course) != seen.end()) {
+            return false;
+        }
+        if (adjacencyList[current_course].size() == 0) {
+            return true;
+        }
+
+        seen.insert(current_course);
+        for (int num : adjacencyList[current_course]) {
+            if (!dfs(num, seen, adjacencyList)) {
+                // won't return false if you eventually find a node
+                // that has no dependencies, which is ideal
+                return false;
+            }
+        }
+
+        // seen should track courses in the current dfs path, not every
+        // course it has visiited. 
+        // we want to see if theres a cycle in the current DFS path only, 
+        // starting from each node in the graph to see if said cycle
+        // exists
+        seen.erase(current_course);
+        adjacencyList[current_course].clear(); // mark as completed
+
+        return true;
+    }
+};
