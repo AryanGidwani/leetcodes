@@ -1,0 +1,52 @@
+
+class Solution {
+public:
+    vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {
+        vector<int> ans;
+        unordered_map<int, vector<int>> list;
+
+        for (int i = 0; i < prerequisites.size(); i++) {
+            list[prerequisites[i][0]].push_back(prerequisites[i][1]);
+        }
+
+        unordered_set<int> seen;
+        unordered_set<int> completed;
+
+        for (int i = 0; i < numCourses; i++) {
+            if (!dfs(i, seen, completed, ans, list)) {
+                return {};
+            }
+        }
+
+        return ans;
+    }
+
+    bool dfs(int course_num,
+             unordered_set<int>& seen,
+             unordered_set<int>& completed,
+             vector<int>& ans,
+             unordered_map<int, vector<int>>& list) {
+
+        if (completed.count(course_num)) {
+            return true; // returning true just skips, doesn't add duplicates
+        }
+
+        if (seen.count(course_num)) {
+            return false; // Cycle detected
+        }
+
+        seen.insert(course_num);
+
+        for (int num : list[course_num]) {
+            if (!dfs(num, seen, completed, ans, list)) {
+                return false;
+            }
+        }
+
+        seen.erase(course_num);
+        completed.insert(course_num);
+        ans.push_back(course_num);
+
+        return true;
+    }
+};
