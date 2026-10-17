@@ -1,0 +1,27 @@
+class Solution {
+public:
+    int uniquePaths(int m, int n) {
+        // create a 2D dp array, m x n array of all values being 0
+        vector<vector<int>> dp(m, vector<int>(n, 0));
+        int rows = m;
+        int cols = n;
+        dp[0][0] = 1; // starting position has to be 1
+        // top and side edges are 1
+        for (int i = 0; i < cols; i++) {
+            dp[0][i] = 1;
+        }
+        for (int i = 0; i < rows; i++) {
+            dp[i][0] = 1;
+        }
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (i == 0 || j == 0) {
+                    continue;
+                }
+                dp[i][j] = dp[i-1][j] + dp[i][j - 1];
+            }
+        }
+        return dp[m-1][n-1];
+        
+    }
+};
