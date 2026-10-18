@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int subarraySum(vector<int>& nums, int k) {
+        unordered_map<int, int> prefix_appearances;
+        prefix_appearances[0]++;
+
+        int sum = 0;
+        int count = 0;
+
+        for (int num : nums) {
+            sum += num;
+
+            int required = sum - k;
+            count += prefix_appearances[required];
+
+            prefix_appearances[sum]++;
+        }
+
+        return count;
+    }
+};
+// the values in the hashmap states how many times that prefix sum has appeared, which mans how many subarrays can b
+// be formed that END at the current index
