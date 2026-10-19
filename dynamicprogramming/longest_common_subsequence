@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int longestCommonSubsequence(string text1, string text2) {
+        int rows = text1.size();
+        int cols = text2.size();
+
+        // we use rows + 1, because i == 0 and j == 0 is going to be 0, thats our base case
+        vector<vector<int>> dp(rows + 1, vector<int>(cols + 1, 0));
+        int count = 0;
+        for (int i = 1; i < rows + 1; i++) {
+            for (int j = 1; j < cols + 1; j++) {
+                if (text1[i - 1] == text2[j - 1]) {
+                    dp[i][j] = dp[i - 1][j - 1] + 1;
+                } else {
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+                }
+            }
+        }
+        return dp[rows][cols];
+    }
+};
+// imagine ac and ab case, when a == a, we set 1 in the dp 2d array; when we go to the next square in the row,
+// and we see that its not equal, we take the max of the box to the left or the box above because it tells us
+//the largest common subsequence beetween those two substrings at that point: a and ab, which results in an integer val
+// of 1
