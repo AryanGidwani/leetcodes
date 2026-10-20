@@ -1,0 +1,58 @@
+class Solution {
+public:
+    int findTheCity(int n, vector<vector<int>>& edges, int distanceThreshold) {
+        // our adjacency list should contain the nodes and the weights for node i, given by index i
+        vector<vector<pair<int, int>>> adjList(n);
+
+        for (int i = 0; i < edges.size(); i++) {
+            // access from index in the adjList vector, push 'to' and corresponding weight
+            // undirected graph MUST mean that we have to store the adjacency list in both directions
+            adjList[edges[i][0]].push_back({edges[i][1], edges[i][2]});
+            adjList[edges[i][1]].push_back({edges[i][0], edges[i][2]});
+        }
+        
+        int min_cities = INT_MAX;
+        int chosen_index;
+        for (int i = 0; i < n; i++) {
+            vector<int> dist(n, INT_MAX);
+            int cities = 0;
+            priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq; // cost, node
+
+            dist[i] = 0;
+            pq.push({0, i});
+            while (!pq.empty()) {
+                auto [cost, node] = pq.top();
+                pq.pop();
+                if (cost > dist[node]) continue; // in the case we have already found something better, and was already
+                // stored in the dist array
+
+                int total = 0;
+                for (int j = 0; j < adjList[node].size(); j++) {
+                    int neighbor = adjList[node][j].first;
+                    int weight = adjList[node][j].second;
+                    total = cost + weight;
+                    if (total < dist[neighbor]) {
+                        dist[neighbor] = total;
+                        pq.push({total, neighbor});
+                    }
+
+                }
+            }
+            for (int k = 0; k < dist.size(); k++) {
+                if (k == i) continue; // shouldnt count the current node we were dijkstra'ing on
+
+                if (dist[k] <= distanceThreshold) {
+                    cities++;
+                }
+            }
+
+            if (cities <= min_cities) {
+                min_cities = cities;
+                chosen_index = i;
+            }
+            
+        }
+        return chosen_index;
+
+    }
+};
