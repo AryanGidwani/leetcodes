@@ -1,0 +1,25 @@
+class Solution {
+public:
+    vector<vector<int>> indexPairs(string text, vector<string>& words) {
+        vector<vector<int>> ans;
+
+        for (int i = 0; i < words.size(); i++) {
+            int idx = 0;
+            string word = words[i];
+            while (idx != string::npos) {
+                idx = text.find(word, idx); // starting index/position of where word appears
+
+                if (idx == string::npos) {
+                    break;
+                }
+
+                ans.push_back({idx, idx + (int)word.size() - 1});
+
+                idx++; // move after where the starting index of where it INITIALLY appeared
+            }
+        }
+
+        sort(ans.begin(), ans.end());
+        return ans;
+    }
+};
