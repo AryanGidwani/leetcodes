@@ -1,0 +1,31 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode(int x) : val(x), next(NULL) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
+        unordered_set<ListNode*> seenA;
+
+        ListNode* currA = headA;
+        while (currA != nullptr) {
+            seenA.insert(currA);
+            currA = currA->next;
+        }
+        ListNode* currB = headB;
+        ListNode* node = nullptr;
+        while (currB != nullptr) {
+            if (seenA.find(currB) != seenA.end()) {
+                node = currB;
+                break;
+            }
+            currB = currB->next;
+        }
+        return node;
+        
+    }
+};
