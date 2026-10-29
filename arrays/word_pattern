@@ -1,0 +1,38 @@
+class Solution {
+public:
+    bool wordPattern(string pattern, string s) {
+        unordered_map<char, string> appearances;
+        unordered_map<string, char> mapping;
+        int left = 0;
+        int right = 0;
+        stringstream ss(s);
+        string word;
+
+        while (left < pattern.size() && ss >> word) {
+            if (appearances.find(pattern[left]) != appearances.end()) {
+                if (word != appearances[pattern[left]]) {
+                    return false;
+                }
+            } else {
+                appearances[pattern[left]] = word;
+            }
+
+            if (mapping.find(word) != mapping.end()) {
+                if (pattern[left] != mapping[word]) {
+                    return false;
+                }
+            } else {
+                mapping[word] = pattern[left];
+            }
+
+            left++;
+        }
+        string extra;
+        if (ss >> extra) return false;
+
+        if (left < pattern.size()) return false;
+        
+        return true;
+        
+    }
+};
