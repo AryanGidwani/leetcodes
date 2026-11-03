@@ -1,0 +1,38 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* swapPairs(ListNode* head) {
+        ListNode* curr = head;
+        if (curr == nullptr) {
+            return nullptr;
+        }
+        ListNode* newNode = new ListNode(-1, curr);
+        ListNode* movePtr = newNode; // have one that moves, initially set
+        // to dummy node
+        while (curr != nullptr) {
+            ListNode* adj = curr->next;
+            if (adj == nullptr) {
+                break; // done switching adjacent nodes at this point
+            }
+            curr->next = adj->next;
+            adj->next = curr;
+            movePtr->next = adj;
+            movePtr = curr;
+            curr = curr->next;
+        }
+        ListNode* newHead = newNode->next;
+        newNode->next = nullptr;
+        delete newNode;
+        return newHead;
+        
+    }
+};
