@@ -1,0 +1,59 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* deleteDuplicates(ListNode* head) {
+        if (head == nullptr) {
+            return nullptr;
+        }
+        ListNode* prev = nullptr;
+        ListNode* left = head;
+        ListNode* right = head->next;
+
+        while (right != nullptr) {
+            // right will always be ahead of the left one
+            if (left->val != right->val) {
+                prev = left;
+                left = left->next;
+                right = right->next;
+                continue;
+            }
+
+            while (right != nullptr && left->val == right->val) {
+                right = right->next;
+            }
+            // reaches the end of the linked list
+            if (right == nullptr) {
+                if (prev != nullptr) {
+                    prev->next = nullptr;
+                    return head;
+                } else {
+                    return nullptr;
+                }
+            }
+
+            // if all duplicates are found at the start of the linked list/section
+            if (prev == nullptr) {
+                left = right;
+                head = left;
+                right = right->next;
+                continue;
+            }
+            // if not null, and duplicated in the middle of the linked list, update the connections
+            prev->next = right;
+            left = right;
+            right = right->next;
+        }
+        return head;
+    }
+};
+
+// two pointers approach, must have all nullptr checks and all special cases handled for seg faults and in the case where you're meant to return an empty list via a nullptr
