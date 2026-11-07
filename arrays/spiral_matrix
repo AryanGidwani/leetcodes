@@ -1,0 +1,57 @@
+class Solution {
+public:
+    vector<int> spiralOrder(vector<vector<int>>& matrix) {
+        vector<int> arr; // size of 0 currently
+        int upper_row = 0;
+        int left_col = 0;
+
+        int bottom_row = matrix.size(); // size of col, number of rows
+        int right_col = matrix[0].size(); // size of row, number of columns
+
+        // once you reach a "wall", move the wall you were iterating along down/shift inwards
+        // condition should involve the size
+        int size = bottom_row * right_col;
+        int count = 0;
+
+        while (count != size) {
+            // top row edge
+            for (int i = left_col; i < right_col && count < size; i++) {
+                arr.push_back(matrix[upper_row][i]);
+                count++;
+            }
+            if (upper_row < bottom_row) {
+                upper_row++;
+            }
+
+            // right side col
+            for (int i = upper_row; i < bottom_row && count < size; i++) {
+                arr.push_back(matrix[i][right_col - 1]);
+                count++;
+            }
+            if (right_col > left_col) {
+                right_col--;
+            }
+
+            // bottom row edge: subtract 1 so that we're using the INDEX, right_col represents size so we have to 
+            for (int i = right_col - 1; i >= left_col && count < size; i--) {
+                arr.push_back(matrix[bottom_row - 1][i]);
+                count++;
+            }
+            if (bottom_row > upper_row) {
+                bottom_row--;
+            }
+
+            // left side col; subtract 1 so that we're using the INDEX, bottom_row represents size so we have to
+            for (int i = bottom_row - 1; i >= upper_row && count < size; i--) {
+                arr.push_back(matrix[i][left_col]);
+                count++;
+            }
+            if (left_col < right_col) {
+                left_col++;
+            }
+        }
+        return arr;
+    }
+};
+// remember we have to use the variables we created as the condition to loop to, not zero, thought of that
+// on your own!
