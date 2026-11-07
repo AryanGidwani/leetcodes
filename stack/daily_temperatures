@@ -22,3 +22,4 @@ public:
 
 // monotomic stack: when a question asks you to scan an array and find the closest element that satisfies a specific condition, you should think monotomic stack
 // finding the "next greater" or "next smaller" element
+// monotomic stack you usually store the INDICIES, which is the catch
