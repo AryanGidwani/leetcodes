@@ -1,0 +1,24 @@
+class Solution {
+public:
+    vector<int> dailyTemperatures(vector<int>& temperatures) {
+        vector<int> ans(temperatures.size());
+        stack<int> stack;
+        for (int i = 0; i < temperatures.size(); i++) {
+            if (stack.empty()) {
+                stack.push(i);
+                continue;
+            }
+
+            while (!stack.empty() && temperatures[stack.top()] < temperatures[i]) {
+                    ans[stack.top()] = i - stack.top();
+                    stack.pop(); // pop and remove element 
+            }
+            stack.push(i);
+
+        }
+        return ans;
+    }
+};
+
+// monotomic stack: when a question asks you to scan an array and find the closest element that satisfies a specific condition, you should think monotomic stack
+// finding the "next greater" or "next smaller" element
