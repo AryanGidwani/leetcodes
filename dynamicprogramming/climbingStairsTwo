@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int climbStairs(int n, vector<int>& costs) {
+        int size = costs.size();
+        vector<int> dp(size); // create dp of size of the costs array
+        if (size == 1) {
+            return costs[0] + 1;
+        }
+        dp[0] = costs[0] + 1;
+        if (size == 2) {
+            return min(dp[0] + costs[1] + 1, costs[1] + 4);        
+        }
+        dp[1] = min(dp[0] + costs[1] + 1, costs[1] + 4);
+        // in cases where the size of the array is 3 or larger
+        for (int i = 2; i < costs.size(); i++) {
+            if (i == 2) {
+                dp[i] = min(min(dp[i-1] + costs[i] + 1, dp[i-2] + costs[i] + 4), costs[i] + 9);
+            } else {
+                dp[i] = min(min(dp[i-3] + costs[i] + pow(3, 2), dp[i-2] + costs[i] + pow(2, 2)), dp[i-1] + costs[i] + pow(1, 2));
+            }
+            
+        }
+        return dp[size-1]; // last element in dynamic array
+    }
+};
