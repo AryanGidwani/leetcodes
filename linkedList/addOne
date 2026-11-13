@@ -1,0 +1,60 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* plusOne(ListNode* head) {
+        ListNode* prev = nullptr;
+        reverseList(head, prev);
+        
+        ListNode* returnedHead = prev;
+        ListNode* curr = prev;
+        if (curr != nullptr && curr->val != 9) {
+            curr->val += 1;
+            prev = nullptr;
+            reverseList(returnedHead, prev);
+        } else {
+            while (curr != nullptr) {
+                if (curr->val == 9) {
+                    curr->val = 0;
+                    prev = curr;
+                    curr = curr->next;
+                } else {
+                    prev = nullptr;
+                    curr->val += 1;
+                    reverseList(returnedHead, prev);
+                    return prev;
+                }
+            }
+            ListNode* newNode = new ListNode(1);
+            prev->next = newNode;
+            prev = nullptr;
+            reverseList(returnedHead, prev);
+            
+        }
+        return prev;
+        // we call reverseList, then return prev
+        // we set prev to nullptr before each call, since prev is the pointer we return anyways
+        // curr updates the value(adding one), and prev is what we return and funnel
+        // was confused about having to double reverse linked lsit, but had the right idea, implemenmtation was fine
+        // outside seg fault
+    }
+
+    void reverseList(ListNode* head, ListNode*& prev) {
+        ListNode* curr = head;
+
+        while (curr != nullptr) {
+            ListNode* currNext = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = currNext;
+        }
+    }
+};
