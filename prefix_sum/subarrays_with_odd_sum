@@ -1,0 +1,75 @@
+class Solution {
+public:
+    int numOfSubarrays(vector<int>& arr) {
+        const int MOD = 1e9 + 7;
+        int even = 1;
+        int odd = 0;
+        int sum = 0;
+        int count = 0;
+
+        for (int i = 0; i < arr.size(); i++) {
+            sum += arr[i];
+            if (sum % 2 == 1) {
+                count = (count + even) % MOD;
+                odd++;
+            } else {
+                count = (count + odd) % MOD;
+                even++;
+            }
+        }
+        return count;
+    }
+};
+
+/*
+The idea is that instead of using a hashmap to keep track of all prefix sums, since it is jsut asknig for subarrays
+with an odd sum, this is only possible when we have opposuite parities(odd and even or even and oddbeing subtracted)
+0 always exists, so even is set to 1, odd is set to 0. These variables represent the number of even/odd prefix sums we have so far
+Ex: If the current prefix sum is odd, we add the total number of even prefix sums, since odd - even = odd. We don't even nee to track the prefix sums themselves,just the parities. Likewise is done forthe other else branch
+
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+class Solution {
+public:
+    int numOfSubarrays(vector<int>& arr) {
+        // prefix sum implementation: good that it immediately came to mind, anything to do with subarrays prefix sum
+        // is a good choice
+        // prefix sum is one of the most effective ways to solve a subarray style question
+        unordered_map<int, int> prefixAppearances;
+        prefixAppearances[0]++; // a 0 will always be available
+        int count = 0;
+        int sum = 0;
+        for (int i = 0; i < arr.size(); i++) {
+            sum += arr[i];
+            for (auto pfx : prefixAppearances) {
+                if (pfx.second > 0) {
+                    int output = sum - pfx.first;
+                    if (output % 2 == 1) {
+                        count++;
+                    }
+                }
+            }
+            
+            prefixAppearances[sum]++;
+        }
+        return count % 1000000007;
+    }
+};
+
+too slow
+*/
