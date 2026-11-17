@@ -1,0 +1,33 @@
+class Solution {
+public:
+    int minimumRounds(vector<int>& tasks) {
+        unordered_map<int, int> occurrences;
+        for (int num : tasks) {
+            occurrences[num]++; 
+        }
+
+        int rounds = 0;
+        //2: 3, 3: 2, 4: 5
+        for (auto element : occurrences) {
+            int num = element.second;
+            if (num == 1) {
+                return -1; // base case
+            }
+
+            while (num > 4) {
+                num = num - 3;
+                rounds++;
+            }
+            if (num % 2 == 0) {
+                rounds = rounds + (num / 2);
+            } else {
+                num = num - 3;
+                rounds++;
+            }
+            
+        }
+        return rounds;
+
+        
+    }
+};
