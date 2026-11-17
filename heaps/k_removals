@@ -1,0 +1,35 @@
+class Solution {
+public:
+    int findLeastNumOfUniqueInts(vector<int>& arr, int k) {
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+        unordered_map<int, int> occurrences;
+
+        for (int i = 0; i < arr.size(); i++) {
+            occurrences[arr[i]]++;
+        }
+
+        for (auto elements : occurrences) {
+            pq.push({elements.second, elements.first}); // push by appearances first, min occurrences will be sorted at
+            // top, the actual  number does NOT matter
+        }
+        int count = 1;
+        while (k > 0) {
+            cout << pq.top().first << pq.top().second;
+            if (count < pq.top().first) {
+                count++;
+            } else {
+                pq.pop();
+                count = 1;
+            }
+            k--;
+        }
+        int size = 0;
+        while (!pq.empty()) {
+            pq.pop();
+            size++;
+        }
+        return size;
+
+        
+    }
+};
