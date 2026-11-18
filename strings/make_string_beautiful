@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int minChanges(string s) {
+        // i thought of just comparing two characters, buti couldnt have any intuition on why that is the case
+        // take 111100, if we take the entire length of the string, we would replace 2 0's with 2 1's
+        // if we just take two pairs of digits, it would return 0. we observe if there is a change required in the smallest possible partition, then build up, it is guaranteed to be the smallest number of changes
+
+        int left = 0; // use left pointer
+        int changes = 0;
+        while (left < s.size()) {
+            if (left == s.size()) {
+                return changes;
+            
+            }
+            if (s[left] != s[left+1]) {
+                changes++;
+            }
+            left += 2;
+        }
+        return changes;
+
+        
+    }
+};
