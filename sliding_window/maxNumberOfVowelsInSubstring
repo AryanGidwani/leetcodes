@@ -1,0 +1,37 @@
+class Solution {
+public:
+    int maxVowels(string s, int k) {
+        // fixed sliding window of size k, take the max vowel letters
+        // as you iterate across the string s
+
+        int left = 0;
+        int right = left + k - 1;
+        int max_vowels = 0;
+        int vowels = 0;
+
+        for (int i = left; i <= right; i++) {
+            if (s[i] == 'a' || s[i] == 'e' || s[i] == 'o' || s[i] == 'i' || s[i] == 'u')  {
+                vowels++;
+            }
+        }
+        max_vowels = max(max_vowels, vowels);
+        // the max_vowels calculated here is for the original window
+
+        while (right < s.size() - 1) {
+           if (s[left] == 'a' || s[left] == 'e' || s[left] == 'i' || s[left] == 'o' || s[left] == 'u') {
+               vowels--;
+           }  
+           left++;
+           right++;
+           if (s[right] == 'a' || s[right] == 'e' || s[right] == 'i' || s[right] == 'o' || s[right] == 'u') {
+               vowels++;
+           }  
+           max_vowels = max(max_vowels, vowels);       
+        }
+        return max_vowels;
+
+        
+
+        
+    }
+};
