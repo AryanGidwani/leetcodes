@@ -1,0 +1,39 @@
+class Solution {
+public:
+    int lengthOfLongestSubstringKDistinct(string s, int k) {
+        // starting window size can be of length k
+        // for a substring to have at most k distinct characters, at worst
+        // the max length of the required substring is k
+        if (k == 0) {
+            return 0;
+        }
+        if (k > s.size()) {
+            return s.size(); // if window size k is greater than size of string. have to return the size of the string
+        }
+        int max_length = k;
+        unordered_map<char, int> seen;
+        int left = 0;
+        int right = left + k - 1;
+        for (int i = left; i <= right; i++) {
+            seen[s[i]]++;
+        }
+        right++;
+
+        while (right < s.size()) {
+            seen[s[right]]++;
+            if (seen.size() > k) {
+                seen[s[left]]--;
+                if (seen[s[left]] == 0) {
+                    seen.erase(s[left]);
+                }
+                left++;
+                right++;
+            } else {
+                max_length = max(max_length, right - left + 1);
+                right++;
+            }
+        }
+        return max_length;
+    }
+};
+// debugged and done entirely yourself
