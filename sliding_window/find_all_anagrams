@@ -1,0 +1,47 @@
+class Solution {
+public:
+    vector<int> findAnagrams(string s, string p) {
+        unordered_map<char, int> occurrences;
+
+        vector<int> ans;
+
+        if (p.size() > s.size()) return ans;
+
+        for (int i = 0; i < p.size(); i++) {
+            occurrences[p[i]]++;
+        }
+
+        unordered_map<char, int> map2;
+        int size = p.size();
+        int left = 0;
+        int right = left + size - 1;
+
+        for (int i = left; i <= right; i++) {
+            map2[s[i]]++;
+        }
+
+        if (map2 == occurrences) {
+            ans.push_back(left);
+        }
+
+        while (right < s.size() - 1) {
+            map2[s[left]]--;
+            if (map2[s[left]] == 0) {
+                map2.erase(s[left]);
+            }
+
+            left++;
+            right++;
+
+            map2[s[right]]++;
+
+            if (map2 == occurrences) {
+                ans.push_back(left);
+            }
+        }
+
+        return ans;
+        // done correctly, just needs to be right < s.size() - 1 and have to remove zero frequency entries
+        // it can fail if you dont remove zero frequency entries when comparing maps using ==
+    }
+};
