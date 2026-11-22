@@ -1,0 +1,41 @@
+class Solution {
+public:
+    int numKLenSubstrNoRepeats(string s, int k) {
+        // get length of first possible window, handle edge cases
+        if (k == 0) {
+            return 0;
+        }
+        if (k > s.size()) {
+            return 0; // not possible, return 0
+        }
+        int size = k;
+        int num = 0;
+        int left = 0;
+        int right = left + k - 1;
+        unordered_map<char, int> seen;
+        for (int i = left; i <= right; i++) {
+            seen[s[i]]++;
+        }
+        if (seen.size() == size) {
+            num++;
+        }
+        while (right < s.size() - 1) {
+            seen[s[left]]--;
+            if (seen[s[left]] == 0) {
+                seen.erase(s[left]); // have to fully erase, as it would otherwise contribute to the size
+            }
+            left++;
+            right++;
+            seen[s[right]]++;
+            if (seen.size() == size) {
+                num++;
+            }
+        }
+        return num;
+
+        // have to use a map here: if we erase from a set, its gone forever, so the case where the right pointer points
+        // to 'd' fails, as you would just remove e from what was seen in the window
+        // if we have a map, it woul djust go from 2-> 1, and then using the size() function would work
+        
+    }
+};
