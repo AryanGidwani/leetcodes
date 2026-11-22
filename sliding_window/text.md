@@ -20,3 +20,10 @@ Use this when finding the longest, shortest, or valid contiguous range that sati
 Use hash maps, hash sets, or frequency arrays alongside pointers when tracking uniqueness, character counts, or window extrema:
 • Uniqueness / At most K distinct: Track counts per element/character and shrink from the left whenever distinct count or duplicate count exceeds the limit.
 • Target matching (e.g., anagrams or minimum window substring): Track required counts versus current window counts to know when all conditions are satisfied.
+
+Note: Counting exact targets(target sums or target remainders) is awkward with a sliding window 
+
+A sliding window relies on a strict contract: expand right to make the sum bigger, shrink left to make the sum smaller. Negative numbers break that contract, so the algorithm makes the wrong move.
+
+Even if you ban negative numbers, allowing 0 means multiple valid start indices can share the same end index. A single left pointer can only mark one starting boundary at a time.
+one left can have multiple right endpoints, not the other way around.
