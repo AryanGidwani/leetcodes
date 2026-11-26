@@ -1,0 +1,45 @@
+#include <vector>
+#include <string>
+#include <tuple>
+#include <utility>
+using namespace std;
+
+class Solution {
+public:
+    pair<vector<long long>, long long> solution(
+        vector<tuple<string, string, int>>& fee_rules,
+        vector<tuple<string, string, string, long long>>& transactions) {
+
+        long long fee = 0;
+        long long individual_fee = 0;
+
+        pair<vector<long long>, long long> p;
+        vector<long long> vec_fees;
+
+        for (auto transaction : transactions) {
+            individual_fee = 0;
+
+            string id = std::get<0>(transaction);
+            string payment_type = std::get<1>(transaction);
+            string payment_status = std::get<2>(transaction);
+            long long amount = std::get<3>(transaction);
+
+            for (auto rule : fee_rules) {
+                if (std::get<0>(rule) == payment_type &&
+                    std::get<1>(rule) == payment_status) {
+
+                    individual_fee = (amount * std::get<2>(rule)) / 10000;
+                    break;
+                }
+            }
+
+            vec_fees.push_back(individual_fee); // push 0 if there was no match, has to be done
+            fee += individual_fee;
+        }
+
+        p.first = vec_fees;
+        p.second = fee;
+
+        return p;
+    }
+};
