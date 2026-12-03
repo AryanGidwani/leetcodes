@@ -1,0 +1,32 @@
+class Solution {
+public:
+    string reverseWords(string s) {
+        // get rid of extra spaces, reverse string, reverse word of each string
+
+        int write = 0;
+        for (int read = 0; read < s.size(); read++) {
+            if (s[read] != ' ') {
+                if (write > 0) {
+                    // means word has alread ybeen processed
+                    // need to add a space in between first
+                    s[write++] = ' '; // access s[write], then increment write
+                }
+
+                while (read < s.size() && s[read] != ' ') {
+                    s[write++] = s[read++];
+                }
+            }
+        }
+        s.resize(write); /// ensuring size match
+        reverse(s.begin(), s.end()); // [)
+        int start = 0;
+        for (int i = 0; i <= s.size(); i++) {
+            if (i == s.size() || s[i] == ' ') {
+                reverse(s.begin() + start, s.begin() + i);
+                start = i + 1;
+            }
+        }
+        return s;
+        
+    }
+};
