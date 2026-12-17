@@ -1,0 +1,35 @@
+class Solution {
+public:
+    vector<string> ans;
+
+    vector<string> letterCombinations(string digits) {
+        vector<string> data(10); // size of 10
+        data[2] = "abc";
+        data[3] = "def";
+        data[4] = "ghi";
+        data[5] = "jkl";
+        data[6] = "mno";
+        data[7] = "pqrs";
+        data[8] = "tuv";
+        data[9] = "wxyz";
+
+        // first thought is recursive tree, create helper function
+        recurseLetters(digits, data, 0, "");
+        return ans;
+        
+    }
+
+    void recurseLetters(string digits, vector<string>& data, int idx, string current_word)  {
+        // in this recursive function, the first thing that is processed 
+        if (idx == digits.size()) {
+            ans.push_back(current_word);
+            return; // go back to previous call stack
+        }
+
+        for (char letter : data[digits[idx] - '0']) {
+            current_word += letter;
+            recurseLetters(digits, data, idx + 1, current_word);
+            current_word.pop_back(); // can use this function for strings, since subtracting from a string DNE
+        }
+    }
+};
